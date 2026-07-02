@@ -5,7 +5,6 @@
 
 // Include database config
 require_once $_SERVER['DOCUMENT_ROOT'] . '/donat-ns-bakery/config/database.php';
-require_once $_SERVER['DOCUMENT_ROOT'] . '/donat-ns-bakery/includes/functions.php';
 
 // Cek login status
 $is_logged_in = is_logged_in();
