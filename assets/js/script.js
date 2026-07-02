@@ -1,7 +1,3 @@
-/* ==========================================
-   DONAT NS BAKERY - JAVASCRIPT
-   ========================================== */
-
 // Inisialisasi AOS (Animate On Scroll)
 document.addEventListener('DOMContentLoaded', function() {
     AOS.init({
@@ -81,6 +77,11 @@ function updateCartCount() {
 
 // Add to cart
 function addToCart(productId, quantity = 1) {
+    if (!confirm('Apakah Anda sudah login? Silakan login terlebih dahulu untuk menambahkan ke keranjang.')) {
+        window.location.href = '/donat-ns-bakery/auth/login.php';
+        return;
+    }
+
     if (quantity < 1) {
         showToast('Jumlah harus lebih dari 0', 'warning');
         return;
@@ -227,13 +228,11 @@ function filterByPrice(minPrice, maxPrice) {
 
 // Initialize tooltips and popovers
 document.addEventListener('DOMContentLoaded', function() {
-    // Bootstrap tooltips
     const tooltipTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="tooltip"]'))
     tooltipTriggerList.map(function (tooltipTriggerEl) {
         return new bootstrap.Tooltip(tooltipTriggerEl)
     });
 
-    // Bootstrap popovers
     const popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
     popoverTriggerList.map(function (popoverTriggerEl) {
         return new bootstrap.Popover(popoverTriggerEl)
