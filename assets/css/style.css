@@ -1,0 +1,504 @@
+/* ==========================================
+   DONAT NS BAKERY - CUSTOM CSS
+   Warna: Coklat, Krem, Oranye
+   ========================================== */
+
+:root {
+    --primary-brown: #8B4513;
+    --light-brown: #A0522D;
+    --cream: #F5DEB3;
+    --dark-cream: #D4A574;
+    --orange: #FF8C00;
+    --light-orange: #FFA500;
+    --dark-orange: #FF6B35;
+    --dark-bg: #3E2723;
+}
+
+/* ==========================================
+   GENERAL STYLES
+   ========================================== */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color: #333;
+    overflow-x: hidden;
+}
+
+a {
+    color: var(--primary-brown);
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+a:hover {
+    color: var(--orange);
+}
+
+/* ==========================================
+   NAVBAR
+   ========================================== */
+
+.bg-navbar {
+    background: linear-gradient(135deg, var(--primary-brown) 0%, var(--light-brown) 100%) !important;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.navbar-brand {
+    font-size: 1.5rem;
+    color: var(--cream) !important;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+}
+
+.navbar-brand:hover {
+    color: var(--orange) !important;
+    transform: scale(1.05);
+}
+
+.nav-link {
+    color: rgba(255, 255, 255, 0.8) !important;
+    margin-left: 0.5rem;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--orange) !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--orange);
+    transition: width 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    width: 100%;
+}
+
+.btn-outline-light:hover {
+    background-color: var(--orange);
+    border-color: var(--orange);
+}
+
+.dropdown-menu {
+    border: none;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.dropdown-item:hover {
+    background-color: var(--cream);
+    color: var(--primary-brown);
+}
+
+/* ==========================================
+   HERO SECTION
+   ========================================== */
+
+.hero-section {
+    background: linear-gradient(135deg, var(--primary-brown) 0%, var(--light-brown) 50%, var(--orange) 100%);
+    color: white;
+    padding: 100px 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"><path d="M0,50 Q300,100 600,50 T1200,50 L1200,120 L0,120 Z" fill="%23F5DEB3" opacity="0.1"></path></svg>');
+    background-repeat: repeat-x;
+    animation: wave 15s linear infinite;
+}
+
+@keyframes wave {
+    0% {
+        transform: translateX(0);
+    }
+    100% {
+        transform: translateX(1200px);
+    }
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+}
+
+.hero-title {
+    font-size: 4rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.hero-subtitle {
+    font-size: 1.5rem;
+    margin-bottom: 30px;
+    opacity: 0.9;
+}
+
+.btn-primary-custom {
+    background-color: var(--orange);
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(255, 140, 0, 0.3);
+}
+
+.btn-primary-custom:hover {
+    background-color: var(--dark-orange);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(255, 140, 0, 0.4);
+}
+
+.btn-secondary-custom {
+    background-color: var(--cream);
+    color: var(--primary-brown) !important;
+    border: none;
+    padding: 12px 30px;
+    font-size: 1.1rem;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(212, 165, 116, 0.3);
+}
+
+.btn-secondary-custom:hover {
+    background-color: var(--dark-cream);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(212, 165, 116, 0.4);
+}
+
+/* ==========================================
+   CARDS
+   ========================================== */
+
+.product-card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    height: 100%;
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.product-card-image {
+    height: 250px;
+    object-fit: cover;
+    position: relative;
+    overflow: hidden;
+}
+
+.product-card-image::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(139, 69, 19, 0.2);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.product-card:hover .product-card-image::after {
+    opacity: 1;
+}
+
+.product-card-body {
+    padding: 20px;
+    background: white;
+}
+
+.product-card-title {
+    color: var(--primary-brown);
+    font-weight: bold;
+    margin-bottom: 10px;
+    font-size: 1.2rem;
+}
+
+.product-card-price {
+    color: var(--orange);
+    font-size: 1.3rem;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.product-card-rating {
+    color: #ffc107;
+    margin-bottom: 10px;
+}
+
+.product-card-footer {
+    background: var(--cream);
+    padding: 15px;
+    text-align: center;
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+
+.btn-brown {
+    background-color: var(--primary-brown);
+    border-color: var(--primary-brown);
+    color: white;
+}
+
+.btn-brown:hover {
+    background-color: var(--light-brown);
+    border-color: var(--light-brown);
+    color: white;
+}
+
+.btn-orange {
+    background-color: var(--orange);
+    border-color: var(--orange);
+    color: white;
+}
+
+.btn-orange:hover {
+    background-color: var(--dark-orange);
+    border-color: var(--dark-orange);
+    color: white;
+}
+
+.btn-cream {
+    background-color: var(--cream);
+    border-color: var(--dark-cream);
+    color: var(--primary-brown);
+}
+
+.btn-cream:hover {
+    background-color: var(--dark-cream);
+    border-color: var(--primary-brown);
+    color: var(--primary-brown);
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+
+.bg-footer {
+    background: linear-gradient(135deg, var(--dark-bg) 0%, var(--primary-brown) 100%);
+    border-top: 3px solid var(--orange);
+}
+
+.bg-footer h5 {
+    color: var(--cream);
+    border-bottom: 2px solid var(--orange);
+    padding-bottom: 10px;
+}
+
+.bg-footer a {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.bg-footer a:hover {
+    color: var(--orange);
+}
+
+/* ==========================================
+   FORMS
+   ========================================== */
+
+.form-control,
+.form-select {
+    border: 2px solid var(--cream);
+    border-radius: 8px;
+    padding: 10px 15px;
+    transition: all 0.3s ease;
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--orange);
+    box-shadow: 0 0 0 0.2rem rgba(255, 140, 0, 0.25);
+}
+
+.form-label {
+    color: var(--primary-brown);
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+/* ==========================================
+   TABLES
+   ========================================== */
+
+.table {
+    border-collapse: collapse;
+}
+
+.table thead {
+    background: linear-gradient(135deg, var(--primary-brown) 0%, var(--light-brown) 100%);
+    color: white;
+}
+
+.table tbody tr {
+    border-bottom: 1px solid var(--cream);
+    transition: all 0.2s ease;
+}
+
+.table tbody tr:hover {
+    background-color: var(--cream);
+}
+
+/* ==========================================
+   ALERTS
+   ========================================== */
+
+.alert-brown {
+    background-color: var(--cream);
+    border: 2px solid var(--primary-brown);
+    color: var(--primary-brown);
+}
+
+.alert-orange {
+    background-color: #fff3e0;
+    border: 2px solid var(--orange);
+    color: var(--dark-orange);
+}
+
+/* ==========================================
+   BADGES
+   ========================================== */
+
+.badge-brown {
+    background-color: var(--primary-brown);
+}
+
+.badge-orange {
+    background-color: var(--orange);
+}
+
+.badge-cream {
+    background-color: var(--cream);
+    color: var(--primary-brown);
+}
+
+/* ==========================================
+   PAGINATION
+   ========================================== */
+
+.pagination .page-link {
+    color: var(--primary-brown);
+    border-color: var(--cream);
+}
+
+.pagination .page-link:hover {
+    background-color: var(--cream);
+    border-color: var(--primary-brown);
+    color: var(--primary-brown);
+}
+
+.pagination .page-item.active .page-link {
+    background-color: var(--orange);
+    border-color: var(--orange);
+}
+
+/* ==========================================
+   LOADING & ANIMATIONS
+   ========================================== */
+
+.spinner-border {
+    color: var(--orange) !important;
+}
+
+.fade-in {
+    animation: fadeIn 0.5s ease-in;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   RESPONSIVE
+   ========================================== */
+
+@media (max-width: 768px) {
+    .hero-title {
+        font-size: 2.5rem;
+    }
+
+    .hero-subtitle {
+        font-size: 1.1rem;
+    }
+
+    .product-card-image {
+        height: 200px;
+    }
+
+    .navbar-brand {
+        font-size: 1.2rem;
+    }
+}
+
+/* ==========================================
+   UTILITIES
+   ========================================== */
+
+.text-brown {
+    color: var(--primary-brown);
+}
+
+.text-orange {
+    color: var(--orange);
+}
+
+.bg-cream {
+    background-color: var(--cream);
+}
+
+.bg-brown {
+    background-color: var(--primary-brown);
+    color: white;
+}
+
+.bg-orange {
+    background-color: var(--orange);
+    color: white;
+}
+
+.border-brown {
+    border-color: var(--primary-brown) !important;
+}
+
+.border-orange {
+    border-color: var(--orange) !important;
+}
+
+.shadow-custom {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.rounded-custom {
+    border-radius: 15px;
+}
